@@ -5,16 +5,24 @@ services:
       dockerfile: apps/api/Dockerfile.dev
     container_name: second-handphone-api
     working_dir: /workspace
-    command: npm run dev:api
+    command: sh -c "npm run prisma:migrate:deploy && npm run prisma:seed && npm run dev:api"
     environment:
       NODE_ENV: development
       PORT: 3000
+      DATABASE_URL: postgresql://second_handphone:second_handphone@postgres:5432/second_handphone?schema=public
+      JWT_ACCESS_SECRET: development-access-secret-at-least-32-characters
+      JWT_REFRESH_SECRET: development-refresh-secret-at-least-32-characters
+      JWT_ACCESS_TTL_SECONDS: 900
+      JWT_REFRESH_TTL_SECONDS: 604800
       CORS_ORIGINS: http://localhost:3001
       SWAGGER_ENABLED: "true"
     ports:
       - "3000:3000"
     volumes:
       - ./apps/api/src:/workspace/apps/api/src
+    depends_on:
+      postgres:
+        condition: service_healthy
   web:
     build:
       context: .
@@ -30,3 +38,24 @@ services:
       - ./apps/web/app:/workspace/apps/web/app
     depends_on:
       - api
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: second-handphone-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: second_handphone
+      POSTGRES_PASSWORD: second_handphone
+      POSTGRES_DB: second_handphone
+    ports:
+      - "5432:5432"
+    volumes:
+      - second_handphone_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U second_handphone -d second_handphone"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  second_handphone_postgres_data:

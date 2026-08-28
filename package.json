@@ -12,7 +12,10 @@
     "build:api": "npm run build --workspace @second-handphone/api",
     "build:web": "npm run build --workspace @second-handphone/web",
     "test:api": "npm run test --workspace @second-handphone/api",
-    "lint:api": "npm run lint --workspace @second-handphone/api"
+    "lint:api": "npm run lint --workspace @second-handphone/api",
+    "prisma:generate": "npm run prisma:generate --workspace @second-handphone/api",
+    "prisma:migrate:deploy": "npm run prisma:migrate:deploy --workspace @second-handphone/api",
+    "prisma:seed": "npm run prisma:seed --workspace @second-handphone/api"
   },
   "engines": {
     "node": ">=20.11.0",

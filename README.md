@@ -16,6 +16,7 @@ docker compose up -d --build
 - 샘플 API: http://localhost:3000/api/v1/prototype
 - 상태 API: http://localhost:3000/api/v1/health
 - Swagger: http://localhost:3000/docs
+- PostgreSQL: localhost:5432
 
 종료:
 
@@ -27,9 +28,12 @@ docker compose down
 
 - NestJS 백엔드
 - Next.js 프론트엔드
+- 회원가입, 로그인, 토큰 갱신과 로그아웃
+- Access Token으로 보호되는 재고 현황 API
 - 샘플 재고 현황 API
-- 프론트엔드의 API 호출 및 화면 표시
+- PostgreSQL에 저장되는 샘플 재고 데이터
+- 프론트엔드의 DB 기반 API 호출 및 화면 표시
 - Node.js 20 Docker 개발환경
 
-현재 데이터는 연결 확인용 샘플이며 데이터베이스에는 저장되지 않습니다.
+현재 데이터는 연결 확인용 샘플이며 PostgreSQL에 저장됩니다. 컨테이너를 재시작해도 Docker 볼륨에 데이터가 유지됩니다.
 

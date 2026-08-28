@@ -14,14 +14,17 @@
       ]
     }
   },
-  "forwardPorts": [3000, 3001],
+  "forwardPorts": [3000, 3001, 5432],
   "portsAttributes": {
     "3000": {
       "label": "NestJS API"
     },
     "3001": {
       "label": "Next.js Web"
+    },
+    "5432": {
+      "label": "PostgreSQL"
     }
   },
-  "postCreateCommand": "npm ci"
+  "postCreateCommand": "npm ci && npm run prisma:generate --workspace @second-handphone/api"
 }

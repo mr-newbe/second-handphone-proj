@@ -9,7 +9,7 @@ export class HealthController {
   constructor(private readonly healthService: HealthService) {}
 
   @Get()
-  @ApiOperation({ summary: 'API 상태 확인' })
+  @ApiOperation({ summary: 'API와 데이터베이스 상태 확인' })
   @ApiOkResponse({ description: '서비스가 정상적으로 준비됨' })
   getHealth(): Promise<HealthResponse> {
     return this.healthService.check();
