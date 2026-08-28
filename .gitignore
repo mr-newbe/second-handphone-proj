@@ -15,6 +15,10 @@ web-build/
 .env.*
 !.env.example
 
+# Prisma local artifacts
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+
 # Logs
 *.log
 npm-debug.log*

@@ -1,0 +1,21 @@
+{
+  "name": "second-handphone-proj",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace @second-handphone/api",
+    "dev:web": "npm run dev --workspace @second-handphone/web",
+    "build:api": "npm run build --workspace @second-handphone/api",
+    "build:web": "npm run build --workspace @second-handphone/web",
+    "test:api": "npm run test --workspace @second-handphone/api",
+    "lint:api": "npm run lint --workspace @second-handphone/api"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    container_name: second-handphone-api
+    working_dir: /workspace
+    command: npm run dev:api
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      CORS_ORIGINS: http://localhost:3001
+      SWAGGER_ENABLED: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/api/src:/workspace/apps/api/src
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.dev
+    container_name: second-handphone-web
+    working_dir: /workspace
+    command: npm run dev:web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./apps/web/app:/workspace/apps/web/app
+    depends_on:
+      - api
